@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PDF Editor & Signer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>PDF Editor & Signer</h1>
+  <input type="file" id="pdf-upload" accept="application/pdf">
+  <canvas id="pdf-canvas"></canvas>
+
+  <h2>Sign Here</h2>
+  <canvas id="signature-pad" width="400" height="200"></canvas>
+  <button id="clear-signature">Clear</button>
+  <button id="save-signature">Save Signature</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

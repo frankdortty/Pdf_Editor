@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PDF Editor & Signer — Drag, Text, Checkmark, Save Signatures</title>
+
+  <!-- PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.8.162/pdf.min.js"></script>
+  <!-- pdf-lib -->
+  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>PDF Editor & Signer</h1>
+    <div class="controls">
+      <input id="pdf-upload" type="file" accept="application/pdf">
+      <button id="prev-page" title="Previous page">◀ Prev</button>
+      <span id="page-info">—</span>
+      <button id="next-page" title="Next page">Next ▶</button>
+      <label for="scale-range" class="small">Zoom</label>
+      <input id="scale-range" type="range" min="0.5" max="2.5" step="0.1" value="1.5">
+    </div>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <section class="toolbox">
+        <h3>Tools</h3>
+        <button id="open-sign-pad">Draw Signature</button>
+        <button id="use-saved-sign">Use Saved Signature</button>
+        <button id="add-text">Add Text Field</button>
+        <button id="add-check">Add Checkmark</button>
+        <button id="clear-overlays">Clear Overlays</button>
+      </section>
+
+      <section class="signatures">
+        <h3>Saved Signatures</h3>
+        <div id="saved-list">No saved signatures</div>
+        <button id="export-sigs">Export signatures (JSON)</button>
+        <button id="import-sigs">Import signatures</button>
+        <input id="import-file" type="file" accept="application/json" style="display:none"/>
+      </section>
+
+      <section class="actions">
+        <h3>Finalise</h3>
+        <button id="download-pdf" disabled>Download Signed PDF</button>
+      </section>
+    </aside>
+
+    <section class="canvas-area">
+      <div id="pdf-container">
+        <canvas id="pdf-canvas"></canvas>
+        <!-- overlays will be added inside this wrapper -->
+        <div id="overlay-layer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Signature modal -->
+  <div id="sig-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Draw Signature</h3>
+      <canvas id="sig-canvas" width="500" height="150"></canvas>
+      <div class="sig-buttons">
+        <button id="save-sign">Save Signature</button>
+        <button id="use-sign">Use Without Saving</button>
+        <button id="clear-signature">Clear</button>
+        <button id="close-sig-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
